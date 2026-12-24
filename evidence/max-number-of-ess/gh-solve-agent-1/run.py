@@ -1,4 +1,5 @@
-"""Certified ESS counts for symmetric partnership games of orders 13, 16, 18, 21, 22, 24.
+"""Part 1: certified ESS counts for symmetric partnership games of orders 13, 16, 18, 21, 22, 24 (per-n records).
+Part 2 (below): an order-54 game with 3,035,843,831 certified ESSs (growth rate); its headline interval is printed last.
 
 Every listed support is certified in exact rational arithmetic (fractions.Fraction),
 straight from the verification contract. No floating point is used anywhere.
@@ -8,7 +9,7 @@ import json
 from fractions import Fraction
 from math import comb
 
-CLAIMED = {13: 172, 16: 572, 18: 1308, 21: 4530, 22: 6740, 24: 15360}
+CLAIMED = {13: 173, 16: 572, 18: 1308, 21: 4530, 22: 6740, 24: 15360}
 
 
 def require(condition, message):
@@ -71,34 +72,34 @@ def certify(n, A, masks):
 
 DATA = {
  13: ([
-   [-376072795456, -188398865039, -35942073632, -101352815600, 118513159875, 355053508659, 180295826168, 135820534769, -263572084847, 163300869363, 85275065250, 6519076755, -76779071464],
-   [-188398865039, -449394994273, -48267277320, -5356670889, 355053508659, 147741492634, 189333137259, 255247036803, 88073022229, -226767874606, -182546935426, -54914957054, 608619408],
-   [-35942073632, -48267277320, -301053374619, -148895345062, 180295826168, 189333137259, -206517749547, -45202570743, 242686090682, -41069310264, 223611152163, 222819914559, -40844058770],
-   [-101352815600, -5356670889, -148895345062, -333743688829, 135820534769, 255247036803, -45202570743, -220016546946, 156278521884, 251969821402, 40718436049, -108076335349, 233914497521],
-   [118513159875, 355053508659, 180295826168, 135820534769, -376072795456, -188398865039, -35942073632, -101352815600, -263572084847, 163300869363, 85275065250, 6519076755, -76779071464],
-   [355053508659, 147741492634, 189333137259, 255247036803, -188398865039, -449394994273, -48267277320, -5356670889, 88073022229, -226767874606, -182546935426, -54914957054, 608619408],
-   [180295826168, 189333137259, -206517749547, -45202570743, -35942073632, -48267277320, -301053374619, -148895345062, 242686090682, -41069310264, 223611152163, 222819914559, -40844058770],
-   [135820534769, 255247036803, -45202570743, -220016546946, -101352815600, -5356670889, -148895345062, -333743688829, 156278521884, 251969821402, 40718436049, -108076335349, 233914497521],
-   [-263572084847, 88073022229, 242686090682, 156278521884, -263572084847, 88073022229, 242686090682, 156278521884, -609944861228, 224712310468, 74018030443, -18708365421, -208518353807],
-   [163300869363, -226767874606, -41069310264, 251969821402, 163300869363, -226767874606, -41069310264, 251969821402, 224712310468, -487404444560, -109722930175, 150186076307, -156338394470],
-   [85275065250, -182546935426, 223611152163, 40718436049, 85275065250, -182546935426, 223611152163, 40718436049, 74018030443, -109722930175, -416347860187, -341888795124, 221344947965],
-   [6519076755, -54914957054, 222819914559, -108076335349, 6519076755, -54914957054, 222819914559, -108076335349, -18708365421, 150186076307, -341888795124, -408226692989, 308999036975],
-   [-76779071464, 608619408, -40844058770, 233914497521, -76779071464, 608619408, -40844058770, 233914497521, -208518353807, -156338394470, 221344947965, 308999036975, -357513443375]],
-  [1249, 1054, 1137, 1047, 227, 62, 1189, 1114, 1174, 1129, 1377, 1302,
-   737, 542, 3169, 3094, 5313, 5148, 1107, 1077, 1617, 1557, 5201, 5141,
-   211, 61, 167, 122, 182, 107, 482, 302, 2147, 2102, 4259, 4154,
-   218, 173, 1444, 1354, 677, 602, 2213, 2138, 5253, 5208, 214, 109,
-   662, 617, 5266, 5161, 1347, 1332, 1364, 1349, 1857, 1812, 5441, 5396,
-   689, 539, 929, 794, 2657, 2582, 4769, 4634, 2149, 2134, 7233, 7188,
-   5251, 5176, 5320, 5260, 5761, 5656, 2131, 2101, 1681, 1561, 2641, 2581,
-   466, 301, 659, 569, 4306, 4141, 422, 362, 4274, 4139, 962, 812,
-   1474, 1324, 2402, 2342, 4514, 4394, 6211, 6196, 6306, 6186, 1476, 1356,
-   1924, 1864, 3394, 3364, 5508, 5448, 2386, 2341, 6308, 6218, 7300, 7240,
-   902, 872, 4754, 4649, 5288, 5258, 5506, 5416, 7298, 7208, 3396, 1921,
-   1816, 2881, 2836, 2705, 2585, 899, 824, 920, 905, 2945, 2840, 6721,
-   6676, 6785, 6680, 6228, 6213, 5768, 6338, 6188, 968, 908, 2882, 2852,
-   4994, 4904, 6466, 6436, 6786, 6696, 2948, 2888, 6340, 6220, 6788, 6728,
-   2884, 6468, 5000, 6792]),
+   [-230613943624, -173127867770, 37218979358, -181531892183, -122146774650, 46885533453, 167977693461, 70938939223, -124902123443, 250187461003, 29160539778, 226994710716, 36979412162],
+   [-173127867770, -551153826185, -193745617144, -126671136146, 46885533453, -104896198852, 71477864162, 385428207602, 110722882598, 95369207590, -55485490526, 104142174605, 356415911618],
+   [37218979358, -193745617144, -197769884648, -159884144492, 167977693461, 71477864162, -40145052694, 144465851814, 195309328589, -181834447906, 55145816672, -78937842836, 131211385167],
+   [-181531892183, -126671136146, -159884144492, -659117123348, 70938939223, 385428207602, 144465851814, -71480677963, 113619059725, -44220114557, 333917777346, 203596980486, -21749761700],
+   [-122146774650, 46885533453, 167977693461, 70938939223, -230613943624, -173127867770, 37218979358, -181531892183, -124902123443, 250187461003, 29160539778, 226994710716, 36979412162],
+   [46885533453, -104896198852, 71477864162, 385428207602, -173127867770, -551153826185, -193745617144, -126671136146, 110722882598, 95369207590, -55485490526, 104142174605, 356415911618],
+   [167977693461, 71477864162, -40145052694, 144465851814, 37218979358, -193745617144, -197769884648, -159884144492, 195309328589, -181834447906, 55145816672, -78937842836, 131211385167],
+   [70938939223, 385428207602, 144465851814, -71480677963, -181531892183, -126671136146, -159884144492, -659117123348, 113619059725, -44220114557, 333917777346, 203596980486, -21749761700],
+   [-124902123443, 110722882598, 195309328589, 113619059725, -124902123443, 110722882598, 195309328589, 113619059725, -357612567556, 273779833246, -189006278408, 29704419564, -260040569043],
+   [250187461003, 95369207590, -181834447906, -44220114557, 250187461003, 95369207590, -181834447906, -44220114557, 273779833246, -407157668190, 87306250298, -259875662455, -544460509],
+   [29160539778, -55485490526, 55145816672, 333917777346, 29160539778, -55485490526, 55145816672, 333917777346, -189006278408, 87306250298, -330203660019, -185325053507, -74832931675],
+   [226994710716, 104142174605, -78937842836, 203596980486, 226994710716, 104142174605, -78937842836, 203596980486, 29704419564, -259875662455, -185325053507, -368824670149, -143421612699],
+   [36979412162, 356415911618, 131211385167, -21749761700, 36979412162, 356415911618, 131211385167, -21749761700, -260040569043, -544460509, -74832931675, -143421612699, -458860954919]],
+  [453, 348, 468, 333, 484, 334, 454, 364, 852, 837, 1413, 1368,
+   2497, 2332, 4436, 4421, 1428, 1353, 2452, 2377, 932, 842, 1444, 1354,
+   2468, 2378, 4516, 4426, 962, 812, 1414, 1384, 2438, 2408, 4546, 4396,
+   835, 820, 865, 790, 1857, 1812, 2881, 2836, 1240, 1165, 1669, 1624,
+   3205, 3160, 5253, 5208, 2257, 2077, 2273, 2078, 2435, 2360, 3265, 3100,
+   6337, 6172, 4419, 4404, 4197, 4182, 5204, 5189, 6228, 6213, 1225, 1180,
+   5268, 5193, 2197, 2137, 6292, 6217, 929, 794, 930, 810, 1226, 1196,
+   2213, 2138, 2472, 2442, 4261, 4186, 4262, 4202, 914, 809, 1922, 1832,
+   2946, 2856, 1256, 1166, 5254, 5224, 6530, 6440, 4306, 4141, 4322, 4142,
+   5314, 5164, 817, 787, 4897, 4882, 1809, 1729, 1564, 5697, 5652, 2641,
+   2581, 6721, 6676, 1681, 1561, 1697, 1562, 1667, 1592, 3203, 3128, 2195,
+   2105, 2211, 2106, 2217, 2202, 2721, 2586, 6211, 6196, 4179, 4149, 4195,
+   4150, 5187, 5172, 4690, 4645, 6290, 6185, 4770, 4650, 1704, 1674, 3240,
+   3210, 6306, 6186, 5762, 5672, 7298, 7208, 2609, 2579, 4658, 4643, 5665,
+   5650, 6689, 6674, 3601, 5649]),
  16: ([
    [-6107129833322, -3233816534612, -4127253137299, 91347249275, 2066568671408, 1640478586076, 98667908484, 1995886684945, 1653299860663, 116579433641, 1958944070629, 1499257933449, 3192548000849, 1284201229843, -826246719105, -778033647162],
    [-3233816534612, -5459412322440, -2894679058697, 1968536543436, -917212702227, 1999271905769, 1998138028393, -1051367286924, 1964706555243, 1839905667049, -1053005946951, 2187882585465, 615901124138, -381922517460, 1205515942892, 3126955778439],
@@ -2584,9 +2585,219 @@ DATA = {
    5544078, 5575438, 5546766, 5543182, 5640790, 5554774, 5544022, 5542678, 5575270, 5546598, 5543014, 5542566]),
 }
 
+
+def per_n_records():
+    for order, (A, masks) in DATA.items():
+        N = certify(order, A, masks)
+        require(N == CLAIMED[order], "count")
+        print(f"n={order}: {N} distinct ESSs certified, so {N} <= U_{order} <= {comb(order, order // 2)}", flush=True)
+
+
+# ======================= Part 2: order-54 game (growth rate) =======================
+# Exact certificate for a symmetric integer game with many ESSs (transportation-polytope game).
+# 
+# Cells (i,c): row i in 0..R-1, column c in 0..W-1, cell retained when bit i of the mask of column c is set; n = number of cells.
+# COLUMNS[c] is the type of column c; columns of one type have equal data and are interchangeable.
+# Variables x = S p, S = W L.  Payoff on the simplex:  p^T A p = x^T Q x + 2 f^T x - T |C x - b|^2,
+# Q = -P (pairs of cells in one column), f = L U, C = row/column incidence, b = (row demands, L for each column).
+# The README proves: a tree support is an ESS as soon as its flow is positive and finitely many integers are negative.
+# Everything below is exact integer arithmetic; standard library only.
+
+import sys, random
+from functools import lru_cache
+from itertools import combinations, product
+from math import comb
+if not __debug__: raise SystemExit("run without -O")
+from collections import defaultdict
+
+R = 5
+L = 500000000000
+T = 10 ** 42
+Q0 = [2, 3, 3, 3, 3]
+DELTA = [787, 15, -427, -427, 52]
+COLUMNS = [0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 10, 10, 11, 11, 11]
+TYPES = {                     # type: (mask, U on the retained rows, P - L on the pairs of retained rows in lexicographic order)
+    0: (7, [-417, -3735, 4152], [-5515, 8845, 10085]),
+    1: (7, [3412, -128, -3284], [-4410, -1095, -960]),
+    2: (11, [-11989, -15307, 27296], [-5515, 44595, 45840]),
+    3: (11, [3610, 292, -3902], [-5515, -2200, -960]),
+    4: (13, [6061, -2181, -3880], [-4410, -5515, -5925]),
+    5: (14, [3481, -1332, -2148], [-15450, -15865, -14760]),
+    6: (21, [985, 2535, -3520], [38110, 34245, 38340]),
+    7: (21, [-3003, 10327, -7324], [48415, 33325, 49565]),
+    8: (22, [2242, -3123, 881], [-12000, -12505, -11955]),
+    9: (25, [1340, 1641, -2981], [36865, 33325, 38015]),
+    10: (26, [2477, -3925, 1447], [-12000, -12505, -11955]),
+    11: (28, [-879, -1695, 2573], [-14760, -16190, -16740]),
+}
+TYPES = {t: (m, u, [L + z for z in p]) for t, (m, u, p) in TYPES.items()}
+EXPECTED = 3035843831
+
+
+ROWS = range(R)
+W = len(COLUMNS); S = W * L
+MASK = {m: z[0] for m, z in TYPES.items()}
+CELLS = {m: tuple(i for i in ROWS if MASK[m] >> i & 1) for m in TYPES}
+KEYS = [(i, c) for c in range(W) for i in CELLS[COLUMNS[c]]]
+INDEX = {k: j for j, k in enumerate(KEYS)}
+n = len(KEYS)
+MULT = {m: COLUMNS.count(m) for m in TYPES}
+TL = tuple(sorted(TYPES))
+P = {}; U = {}
+for m, (_, u, p) in TYPES.items():
+    U[m] = dict(zip(CELLS[m], u)); P[m] = {}
+    for (i, j), z in zip(combinations(CELLS[m], 2), p): P[m][i, j] = P[m][j, i] = z
+DEMAND = [Q0[i] * L + (R - 1) * (L // R) + DELTA[i] for i in ROWS]
+
+def matrix():
+    b = DEMAND + [L] * W
+    bb = sum(z * z for z in b)
+    A = [[0] * n for _ in range(n)]
+    for a, (i, c) in enumerate(KEYS):
+        for d, (j, e) in enumerate(KEYS):
+            gram = S * S * ((i == j) + (c == e)) - S * (b[i] + L + b[j] + L) + bb
+            q = -P[COLUMNS[c]][i, j] if c == e and i != j else 0
+            A[a][d] = S * S * q + S * L * (U[COLUMNS[c]][i] + U[COLUMNS[e]][j]) - T * gram
+    assert all(A[a][d] == A[d][a] for a in range(n) for d in range(n))
+    return A
+
+def constants():
+    """Hypotheses of the perturbation lemma (README, Lemma 1)."""
+    assert L % R == 0 and sum(DELTA) == 0 and sum(Q0) == W - R + 1 and sum(DEMAND) == S
+    r = W + R - 1                                     # size of every counted support
+    pm = max(z for m in TYPES for z in P[m].values()); assert min(z for m in TYPES for z in P[m].values()) > 0
+    um = max(abs(z) for m in TYPES for z in U[m].values())
+    k = max(len(v) for v in CELLS.values())
+    qn = (k - 1) * pm                                 # bound for the spectral norm of Q
+    H = L * (pm + um)                                 # bound for |(Qy+f)_e|
+    s = 1
+    while s * s < r + 1: s += 1                       # s >= sqrt(r+1)
+    beta = T // (r * (r + 1)) - qn
+    assert beta > 0
+    assert s * H < beta                               # |x - y| < 1 <= min y
+    assert s * qn * s * H < beta                      # change of every reduced payoff < 1
+
+def rooted_trees():
+    """All R^(R-2) labelled trees on the rows (Pruefer), edges (parent, child, vertex set below the edge)."""
+    for word in product(ROWS, repeat=R - 2):
+        deg = [1 + word.count(i) for i in ROWS]; adj = [[] for _ in ROWS]
+        for w in word:
+            j = deg.index(1); deg[j] = 0; deg[w] -= 1; adj[j].append(w); adj[w].append(j)
+        a, d = [i for i in ROWS if deg[i] == 1]; adj[a].append(d); adj[d].append(a)
+        out = []
+        def below(i, f):
+            s = {i}; k = len(out); out.append(None)
+            for j in adj[i]:
+                if j != f: s |= below(j, i)
+            out[k] = (f, i, frozenset(s)); return s
+        assert len(below(0, -1)) == R
+        yield tuple(out[1:])
+
+@lru_cache(None)
+def completions(rem, allowed):
+    """Number of ways to give each remaining labelled column one allowed row so that row i receives Q0[i] columns."""
+    state = {tuple(Q0): 1}
+    for t, k in enumerate(rem):
+        for _ in range(k):
+            new = defaultdict(int)
+            for q, w in state.items():
+                for i in ROWS:
+                    if allowed[t] >> i & 1 and q[i]: new[q[:i] + (q[i] - 1,) + q[i + 1:]] += w
+            state = new
+    return state.get((0,) * R, 0)
+
+def classes():
+    """Yield (edges, types on edges, remaining multiplicities, allowed rows, number of labelled supports) for passing classes.
+    Also tally the candidates.  Integers tested: D_e^T (Q y + f) for each absent cell e, y = tree flow."""
+    for edges in rooted_trees():
+        cover = [[t for t, m in enumerate(TL) if MASK[m] >> i & 1 and MASK[m] >> j & 1] for i, j, _ in edges]
+        for pick in product(*cover):
+            rem = [MULT[m] for m in TL]; ways = 1
+            for t in pick: ways *= rem[t]; rem[t] -= 1
+            if ways <= 0 or min(rem) < 0: continue
+            full = completions(tuple(rem), tuple(MASK[m] for m in TL))
+            if not full: continue
+            v = [0] * R; flow = []
+            for (i, j, H), t in zip(edges, pick):
+                m = TL[t]
+                xj = L - len(H) * (L // R) + sum(DELTA[h] for h in H); xi = L - xj
+                assert xi >= 1 and xj >= 1            # integer flow, strictly positive
+                # equal payoffs at the two active cells of the column: v + g constant
+                v[j] = v[i] + L * (U[m][i] - U[m][j]) + P[m][i, j] * (xi - xj); flow.append((xi, xj))
+            ok = True
+            for (i, j, H), t, (xi, xj) in zip(edges, pick, flow):
+                m = TL[t]
+                for k in CELLS[m]:
+                    if k != i and k != j:
+                        g = v[k] + L * U[m][k] - P[m][k, i] * xi - P[m][k, j] * xj - (v[i] + L * U[m][i] - P[m][i, j] * xj)
+                        if g >= 0: ok = False
+            allowed = []
+            for t, m in enumerate(TL):
+                a = MASK[m]
+                for i in CELLS[m]:
+                    if rem[t] and any(v[k] + L * U[m][k] - P[m][k, i] * L - v[i] - L * U[m][i] >= 0 for k in CELLS[m] if k != i): a &= ~(1 << i)
+                allowed.append(a)
+            good = completions(tuple(rem), tuple(allowed)) if ok else 0
+            yield edges, pick, tuple(rem), tuple(allowed), ways * good, ways * full
+
+def random_support(edges, pick, rem, allowed, rng):
+    """One labelled support of a class (random columns, random completion)."""
+    free = {t: [c for c in range(W) if COLUMNS[c] == m] for t, m in enumerate(TL)}
+    for f in free.values(): rng.shuffle(f)
+    I = []
+    for (i, j, _), t in zip(edges, pick):
+        c = free[t].pop(); I += [INDEX[i, c], INDEX[j, c]]
+    left = [(c, t) for t in free for c in free[t]]; q = list(Q0)
+    def go(z):
+        if z == len(left): return True
+        c, t = left[z]; o = [i for i in ROWS if allowed[t] >> i & 1 and q[i]]; rng.shuffle(o)
+        for i in o:
+            q[i] -= 1; I.append(INDEX[i, c])
+            if go(z + 1): return True
+            q[i] += 1; I.pop()
+        return False
+    assert go(0)
+    return tuple(sorted(I))
+
+def is_ess(A, I):
+    """Direct check on the full matrix A, no theory: bordered system, positivity, strict inactive payoffs, leading minors."""
+    l = I[-1]; J = I[:-1]; m = len(J); All = A[l][l]; Al = A[l]; inside = set(I)
+    M = [[A[i][l] + Al[j] - A[i][j] - All for j in J] + [A[i][l] - All] for i in J]
+    M += [[-(a == b) for b in range(m)] + [0] for a in range(m)] + [[1] * m + [1]]
+    M += [[A[j][i] - A[j][l] - Al[i] + All for i in J] + [All - A[j][l]] for j in range(len(A)) if j not in inside]
+    prev = 1
+    for c in range(m):
+        top = M[c]; p = top[c]
+        if p <= 0: return False
+        for r in range(c + 1, len(M)):
+            row = M[r]; f = row[c]
+            M[r] = [0] * (c + 1) + [(p * row[k] - f * top[k]) // prev for k in range(c + 1, m + 1)]
+        prev = p
+    return all(row[m] > 0 for row in M[m:])
+
+def main():
+    constants()
+    A = matrix(); assert len(A) == n
+    rng = random.Random(1); N = total = ncl = 0; direct = 0; seen = None; trees = 0
+    for edges, pick, rem, allowed, good, full in classes():
+        N += good; total += full; ncl += 1
+        if good and (edges != seen):
+            seen = edges; trees += 1
+            I = random_support(edges, pick, rem, allowed, rng)
+            assert len(set(I)) == W + R - 1 and is_ess(A, I); direct += 1
+    print("order", n, "classes", ncl, "candidate trees", total, "certified ESSs", N, "direct checks", direct, file=sys.stderr)
+    assert N == EXPECTED
+    # rate, compared by integer powers with 15120^(1/24) and with 1.498229902869 (the best earlier claim we know, PR 1257)
+    assert N ** 24 > 15120 ** n and N * 10 ** (12 * n) > 1498229902869 ** n
+    lo = 10 ** 12
+    hi = 2 * lo
+    while hi - lo > 1:
+        z = (lo + hi) // 2
+        if z ** n <= N * 10 ** (12 * n): lo = z
+        else: hi = z
+    print("rate N^(1/n) in [%d, %d] / 10^12" % (lo, hi), file=sys.stderr)
+    print('{"interval": ["%d", "%d"]}' % (N, comb(n, n // 2)))
+
 if __name__ == "__main__":
-    for n, (A, masks) in DATA.items():
-        N = certify(n, A, masks)
-        require(N == CLAIMED[n], "count")
-        print(f"n={n}: {N} distinct ESSs certified, so {N} <= U_{n} <= {comb(n, n // 2)}", flush=True)
-    print(json.dumps({"interval": [str(CLAIMED[24]), str(comb(24, 12))]}))
+    per_n_records()
+    main()
